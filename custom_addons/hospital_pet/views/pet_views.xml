@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pet Form View -->
+    <record id="view_pet_form" model="ir.ui.view">
+        <field name="name">pet.pet.form</field>
+        <field name="model">pet.pet</field>
+        <field name="arch" type="xml">
+            <form string="Thú cưng">
+                <header>
+                    <button name="action_view_medical_history" type="object" string="Tạo khám bệnh" class="btn-primary" invisible="not id"/>
+                </header>
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_view_vaccinations" icon="fa-syringe" invisible="vaccination_count == 0">
+                            <field name="vaccination_count" widget="statinfo" string="Tiêm chủng"/>
+                        </button>
+                        <button class="oe_stat_button" type="object" name="action_view_medical_history" icon="fa-medkit" invisible="medical_count == 0">
+                            <field name="medical_count" widget="statinfo" string="Khám bệnh"/>
+                        </button>
+                        <button class="oe_stat_button" type="object" name="action_view_appointments" icon="fa-calendar" invisible="appointment_count == 0">
+                            <field name="appointment_count" widget="statinfo" string="Lịch hẹn"/>
+                        </button>
+                        <button class="oe_stat_button" type="object" name="action_view_bookings" icon="fa-shopping-cart" invisible="booking_count == 0">
+                            <field name="booking_count" widget="statinfo" string="Giao dịch"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name" placeholder="Tên thú cưng..."/>
+                        </h1>
+                        <h3>
+                            <field name="code" readonly="1"/>
+                        </h3>
+                    </div>
+                    <notebook>
+                        <page string="Thông tin chung" name="general_info">
+                            <group>
+                                <group string="Thông tin cơ bản">
+                                    <field name="pet_type_id" options="{'no_create': True}"/>
+                                    <field name="pet_breed_id" options="{'no_create': True}"/>
+                                    <field name="gender"/>
+                                    <field name="dob"/>
+                                    <field name="age"/>
+                                </group>
+                                <group string="Thông tin chủ nuôi">
+                                    <field name="owner_id" options="{'no_create': True}"/>
+                                    <field name="owner_phone"/>
+                                    <field name="owner_mobile"/>
+                                    <field name="owner_address"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Đặc điểm">
+                                    <field name="color"/>
+                                    <field name="weight"/>
+                                </group>
+                                <group>
+                                    <field name="active"/>
+                                </group>
+                            </group>
+                            <group string="Ghi chú">
+                                <field name="notes" nolabel="1" placeholder="Ghi chú về thú cưng..."/>
+                            </group>
+                        </page>
+
+                        <page string="Lịch sử tiêm chủng" name="vaccination_history">
+                            <field name="vaccination_ids">
+                                <tree string="Lịch sử tiêm chủng" decoration-success="state == 'done'" decoration-warning="state == 'scheduled'" decoration-danger="state == 'expired'">
+                                    <field name="vaccination_date"/>
+                                    <field name="name"/>
+                                    <field name="vaccine_type"/>
+                                    <field name="next_vaccination_date"/>
+                                    <field name="veterinarian_id"/>
+                                    <field name="state" widget="badge"/>
+                                </tree>
+                                <form string="Chi tiết tiêm chủng">
+                                    <header>
+                                        <button name="action_mark_done" string="Đánh dấu đã tiêm" type="object" class="btn-primary" invisible="state == 'done'"/>
+                                        <field name="state" widget="statusbar" statusbar_visible="scheduled,done"/>
+                                    </header>
+                                    <sheet>
+                                        <group>
+                                            <group>
+                                                <field name="name"/>
+                                                <field name="vaccine_type"/>
+                                                <field name="vaccination_date"/>
+                                                <field name="next_vaccination_date"/>
+                                            </group>
+                                            <group>
+                                                <field name="veterinarian_id"/>
+                                                <field name="batch_number"/>
+                                                <field name="manufacturer"/>
+                                                <field name="dosage"/>
+                                            </group>
+                                        </group>
+                                        <group>
+                                            <field name="notes" placeholder="Ghi chú..."/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+
+                        <page string="Lịch sử khám bệnh" name="medical_history">
+                            <field name="medical_history_ids">
+                                <tree string="Lịch sử khám bệnh" decoration-info="state == 'draft'" decoration-primary="state == 'in_progress'" decoration-success="state == 'done'">
+                                    <field name="name"/>
+                                    <field name="visit_date"/>
+                                    <field name="symptoms"/>
+                                    <field name="diagnosis"/>
+                                    <field name="veterinarian_id"/>
+                                    <field name="total_cost" sum="Tổng chi phí"/>
+                                    <field name="state" widget="badge"/>
+                                </tree>
+                                <form string="Chi tiết khám bệnh">
+                                    <header>
+                                        <button name="action_start_examination" string="Bắt đầu khám" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                                        <button name="action_complete" string="Hoàn thành" type="object" class="btn-success" invisible="state != 'in_progress'"/>
+                                        <button name="action_cancel" string="Hủy" type="object" invisible="state in ['done', 'cancelled']"/>
+                                        <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,done"/>
+                                    </header>
+                                    <sheet>
+                                        <div class="oe_title">
+                                            <h1>
+                                                <field name="name" readonly="1"/>
+                                            </h1>
+                                        </div>
+                                        <group>
+                                            <group>
+                                                <field name="visit_date"/>
+                                                <field name="veterinarian_id"/>
+                                                <field name="next_visit_date"/>
+                                            </group>
+                                            <group string="Chỉ số sinh học">
+                                                <field name="temperature"/>
+                                                <field name="weight"/>
+                                                <field name="heart_rate"/>
+                                                <field name="respiratory_rate"/>
+                                            </group>
+                                        </group>
+                                        <group>
+                                            <group string="Thông tin khám">
+                                                <field name="symptoms" placeholder="Mô tả triệu chứng..."/>
+                                                <field name="diagnosis" placeholder="Chẩn đoán..."/>
+                                                <field name="treatment" placeholder="Phương pháp điều trị..."/>
+                                                <field name="prescription" placeholder="Đơn thuốc..."/>
+                                            </group>
+                                        </group>
+                                        <group>
+                                            <field name="service_ids" widget="many2many_tags"/>
+                                            <field name="total_cost"/>
+                                        </group>
+                                        <group>
+                                            <field name="notes" placeholder="Ghi chú khác..."/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Pet Tree View -->
+    <record id="view_pet_tree" model="ir.ui.view">
+        <field name="name">pet.pet.tree</field>
+        <field name="model">pet.pet</field>
+        <field name="arch" type="xml">
+            <tree string="Danh sách thú cưng">
+                <field name="name"/>
+                <field name="pet_type_id"/>
+                <field name="pet_breed_id"/>
+                <field name="owner_id"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="weight"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Pet Search View -->
+    <record id="view_pet_search" model="ir.ui.view">
+        <field name="name">pet.pet.search</field>
+        <field name="model">pet.pet</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm thú cưng">
+                <field name="name" string="Tên thú cưng" filter_domain="['|', ('name', 'ilike', self), ('owner_id', 'ilike', self)]"/>
+                <field name="pet_type_id"/>
+                <field name="pet_breed_id"/>
+                <field name="owner_id" string="Tên chủ"/>
+
+                <filter string="Đực" name="male" domain="[('gender', '=', 'male')]"/>
+                <filter string="Cái" name="female" domain="[('gender', '=', 'female')]"/>
+
+                <separator/>
+                <filter string="Đang hoạt động" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Đã lưu trữ" name="inactive" domain="[('active', '=', False)]"/>
+
+                <group expand="0" string="Nhóm theo">
+                    <filter string="Loại" name="group_type" context="{'group_by': 'pet_type_id'}"/>
+                    <filter string="Giống" name="group_breed" context="{'group_by': 'pet_breed_id'}"/>
+                    <filter string="Chủ nuôi" name="group_owner" context="{'group_by': 'owner_id'}"/>
+                    <filter string="Giới tính" name="group_gender" context="{'group_by': 'gender'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Pet Kanban View -->
+    <record id="view_pet_kanban" model="ir.ui.view">
+        <field name="name">pet.pet.kanban</field>
+        <field name="model">pet.pet</field>
+        <field name="arch" type="xml">
+            <kanban string="Thú cưng">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="image"/>
+                <field name="pet_type_id"/>
+                <field name="owner_id"/>
+                <field name="age"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_kanban_image">
+                                <img t-att-src="kanban_image('pet.pet', 'image', record.id.raw_value)" alt="Pet"/>
+                            </div>
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <field name="name"/>
+                                </strong>
+                                <div>
+                                    <field name="pet_type_id"/>
+                                </div>
+                                <div>
+                                    Chủ: <field name="owner_id"/>
+                                </div>
+                                <div t-if="record.age.raw_value">
+                                    Tuổi: <field name="age"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Pet Action -->
+    <record id="action_pet_pet" model="ir.actions.act_window">
+        <field name="name">Thú cưng</field>
+        <field name="res_model">pet.pet</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo hồ sơ thú cưng đầu tiên
+            </p>
+            <p>
+                Quản lý thông tin thú cưng và chủ nuôi của họ.
+            </p>
+        </field>
+    </record>
+</odoo>

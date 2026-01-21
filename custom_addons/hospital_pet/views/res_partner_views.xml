@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Partner Form View - Thêm tab Thú cưng -->
+    <record id="view_partner_form_pet" model="ir.ui.view">
+        <field name="name">res.partner.form.pet</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- Thêm button trong header -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" type="object" name="action_view_pets" icon="fa-paw" invisible="pet_count == 0">
+                    <field name="pet_count" widget="statinfo" string="Thú cưng"/>
+                </button>
+            </xpath>
+
+
+            <!-- Thêm tab Thú cưng -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Thú cưng" name="pets">
+                    <field name="pet_ids">
+                        <tree string="Danh sách thú cưng">
+                            <field name="image" widget="image" width="50px"/>
+                            <field name="name"/>
+                            <field name="pet_type_id"/>
+                            <field name="pet_breed_id"/>
+                            <field name="gender"/>
+                            <field name="age"/>
+                            <field name="weight"/>
+                        </tree>
+                        <form string="Thông tin thú cưng">
+                            <sheet>
+                                <field name="image" widget="image" class="oe_avatar"/>
+                                <group>
+                                    <group>
+                                        <field name="name"/>
+                                        <field name="pet_type_id"/>
+                                        <field name="pet_breed_id"/>
+                                        <field name="gender"/>
+                                    </group>
+                                    <group>
+                                        <field name="dob"/>
+                                        <field name="age"/>
+                                        <field name="weight"/>
+                                        <field name="color"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <field name="notes"/>
+                                </group>
+                            </sheet>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Partner Tree View - Thêm cột số thú cưng -->
+    <record id="view_partner_tree_pet" model="ir.ui.view">
+        <field name="name">res.partner.tree.pet</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='phone']" position="after">
+                <field name="pet_count" string="Số thú cưng" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Partner Search View - Thêm filter chủ nuôi thú cưng -->
+    <record id="view_res_partner_filter_pet" model="ir.ui.view">
+        <field name="name">res.partner.search.pet</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='inactive']" position="after">
+                <separator/>
+                <filter string="Chủ nuôi thú cưng" name="pet_owners" domain="[('is_pet_owner', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

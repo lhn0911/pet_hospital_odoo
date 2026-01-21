@@ -1,0 +1,8 @@
+<odoo>
+    <record id="seq_pet_pet" model="ir.sequence">
+        <field name="name">Pet Code</field>
+        <field name="code">pet.pet</field>
+        <field name="prefix">PET-</field>
+        <field name="padding">5</field>
+    </record>
+</odoo>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pet Type Form View -->
+    <record id="view_pet_type_form" model="ir.ui.view">
+        <field name="name">pet.type.form</field>
+        <field name="model">pet.type</field>
+        <field name="arch" type="xml">
+            <form string="Loại thú cưng">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Tên loại thú cưng..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="breed_count"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" placeholder="Mô tả về loại thú cưng này..."/>
+                    </group>
+                    <notebook>
+                        <page string="Danh sách giống">
+                            <field name="breed_ids">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                    <field name="average_weight"/>
+                                    <field name="average_lifespan"/>
+                                    <field name="active"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Pet Type Tree View -->
+    <record id="view_pet_type_tree" model="ir.ui.view">
+        <field name="name">pet.type.tree</field>
+        <field name="model">pet.type</field>
+        <field name="arch" type="xml">
+            <tree string="Loại thú cưng">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="breed_count"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Pet Type Action -->
+    <record id="action_pet_type" model="ir.actions.act_window">
+        <field name="name">Loại thú cưng</field>
+        <field name="res_model">pet.type</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo loại thú cưng mới
+            </p>
+        </field>
+    </record>
+
+    <!-- Pet Breed Form View -->
+    <record id="view_pet_breed_form" model="ir.ui.view">
+        <field name="name">pet.breed.form</field>
+        <field name="model">pet.breed</field>
+        <field name="arch" type="xml">
+            <form string="Giống thú cưng">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Tên giống..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="pet_type_id" options="{'no_create': True}"/>
+                            <field name="code"/>
+                        </group>
+                        <group>
+                            <field name="average_weight"/>
+                            <field name="average_lifespan"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" placeholder="Mô tả về giống này..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Pet Breed Tree View -->
+    <record id="view_pet_breed_tree" model="ir.ui.view">
+        <field name="name">pet.breed.tree</field>
+        <field name="model">pet.breed</field>
+        <field name="arch" type="xml">
+            <tree string="Giống thú cưng">
+                <field name="name"/>
+                <field name="pet_type_id"/>
+                <field name="code"/>
+                <field name="average_weight"/>
+                <field name="average_lifespan"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Pet Breed Search View -->
+    <record id="view_pet_breed_search" model="ir.ui.view">
+        <field name="name">pet.breed.search</field>
+        <field name="model">pet.breed</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm giống">
+                <field name="name"/>
+                <field name="pet_type_id"/>
+                <group expand="0" string="Nhóm theo">
+                    <filter string="Loại" name="group_type" context="{'group_by': 'pet_type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Pet Breed Action -->
+    <record id="action_pet_breed" model="ir.actions.act_window">
+        <field name="name">Giống thú cưng</field>
+        <field name="res_model">pet.breed</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo giống thú cưng mới
+            </p>
+        </field>
+    </record>
+</odoo>

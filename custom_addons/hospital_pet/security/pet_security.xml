@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Categories -->
+        <record id="module_category_pet_hospital" model="ir.module.category">
+            <field name="name">Bệnh viện Thú cưng</field>
+            <field name="description">Quản lý quyền truy cập bệnh viện thú cưng</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <!-- Group: User (Nhân viên) -->
+        <record id="group_pet_hospital_user" model="res.groups">
+            <field name="name">Nhân viên</field>
+            <field name="category_id" ref="module_category_pet_hospital"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Nhân viên chỉ xem và tạo phiếu của mình</field>
+        </record>
+
+        <!-- Group: Manager (Quản lý) -->
+        <record id="group_pet_hospital_manager" model="res.groups">
+            <field name="name">Quản lý</field>
+            <field name="category_id" ref="module_category_pet_hospital"/>
+            <field name="implied_ids" eval="[(4, ref('group_pet_hospital_user'))]"/>
+            <field name="comment">Quản lý có toàn quyền trên tất cả dữ liệu</field>
+        </record>
+
+        <!-- Record Rules for Pet Booking -->
+        <!-- Rule 1: Nhân viên chỉ thấy phiếu của mình -->
+        <record id="pet_booking_rule_user" model="ir.rule">
+            <field name="name">Nhân viên: Chỉ xem phiếu của mình</field>
+            <field name="model_id" ref="model_pet_booking"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_pet_hospital_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- Rule 2: Quản lý thấy tất cả -->
+        <record id="pet_booking_rule_manager" model="ir.rule">
+            <field name="name">Quản lý: Xem tất cả phiếu</field>
+            <field name="model_id" ref="model_pet_booking"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_pet_hospital_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <!-- Record Rules for Pet Appointment -->
+        <record id="pet_appointment_rule_user" model="ir.rule">
+            <field name="name">Nhân viên: Chỉ xem lịch hẹn của mình</field>
+            <field name="model_id" ref="model_pet_appointment"/>
+            <field name="domain_force">[('veterinarian_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_pet_hospital_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="pet_appointment_rule_manager" model="ir.rule">
+            <field name="name">Quản lý: Xem tất cả lịch hẹn</field>
+            <field name="model_id" ref="model_pet_appointment"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_pet_hospital_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <!-- Record Rules for Pet Medical History -->
+        <record id="pet_medical_rule_user" model="ir.rule">
+            <field name="name">Nhân viên: Chỉ xem hồ sơ khám của mình</field>
+            <field name="model_id" ref="model_pet_medical_history"/>
+            <field name="domain_force">[('veterinarian_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_pet_hospital_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="pet_medical_rule_manager" model="ir.rule">
+            <field name="name">Quản lý: Xem tất cả hồ sơ khám</field>
+            <field name="model_id" ref="model_pet_medical_history"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_pet_hospital_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+    </data>
+</odoo>

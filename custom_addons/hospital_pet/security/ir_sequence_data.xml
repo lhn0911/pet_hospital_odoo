@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Sequence for Pet Code -->
+        <record id="seq_pet_pet" model="ir.sequence">
+            <field name="name">Mã thú cưng</field>
+            <field name="code">pet.pet</field>
+            <field name="prefix">PET</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Sequence for Medical History -->
+        <record id="seq_pet_medical_history" model="ir.sequence">
+            <field name="name">Mã khám bệnh</field>
+            <field name="code">pet.medical.history</field>
+            <field name="prefix">MED</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Sequence for Appointment -->
+        <record id="seq_pet_appointment" model="ir.sequence">
+            <field name="name">Mã lịch hẹn</field>
+            <field name="code">pet.appointment</field>
+            <field name="prefix">APT</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Sequence for Booking -->
+        <record id="seq_pet_booking" model="ir.sequence">
+            <field name="name">Số phiếu dịch vụ</field>
+            <field name="code">pet.booking</field>
+            <field name="prefix">BK</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

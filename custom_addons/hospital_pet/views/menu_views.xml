@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Root Menu -->
+    <menuitem id="menu_pet_hospital_root" name="Bệnh viện Thú cưng" sequence="10" web_icon="pet_hospital,static/description/icon.png"/>
+
+    <!-- Main Menu Items -->
+    <menuitem id="menu_pet_hospital_operations" name="Hoạt động" parent="menu_pet_hospital_root" sequence="10"/>
+
+    <menuitem id="menu_pet_hospital_configuration" name="Cấu hình" parent="menu_pet_hospital_root" sequence="90"/>
+
+    <!-- Operations Submenus -->
+    <menuitem id="menu_pet_pet" name="Thú cưng" parent="menu_pet_hospital_operations" action="action_pet_pet" sequence="10"/>
+
+    <menuitem id="menu_pet_appointments" name="Lịch hẹn" parent="menu_pet_hospital_operations" action="action_pet_appointment" sequence="20"/>
+
+    <menuitem id="menu_pet_owners" name="Chủ nuôi" parent="menu_pet_hospital_operations" action="base.action_partner_form" sequence="30"/>
+
+    <menuitem id="menu_pet_services" name="Dịch vụ" parent="menu_pet_hospital_operations" action="action_pet_services" sequence="40"/>
+
+    <!-- Configuration Submenus -->
+    <menuitem id="menu_pet_type" name="Loại thú cưng" parent="menu_pet_hospital_configuration" action="action_pet_type" sequence="10"/>
+
+    <menuitem id="menu_pet_breed" name="Giống thú cưng" parent="menu_pet_hospital_configuration" action="action_pet_breed" sequence="20"/>
+</odoo>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Demo Pet Types -->
+        <record id="pet_type_dog" model="pet.type">
+            <field name="name">Chó</field>
+            <field name="code">DOG</field>
+        </record>
+
+        <record id="pet_type_cat" model="pet.type">
+            <field name="name">Mèo</field>
+            <field name="code">CAT</field>
+        </record>
+
+        <!-- Demo Pet Breeds -->
+        <record id="pet_breed_golden" model="pet.breed">
+            <field name="name">Golden Retriever</field>
+            <field name="pet_type_id" ref="pet_type_dog"/>
+            <field name="average_weight">30</field>
+            <field name="average_lifespan">12</field>
+        </record>
+
+        <record id="pet_breed_husky" model="pet.breed">
+            <field name="name">Husky</field>
+            <field name="pet_type_id" ref="pet_type_dog"/>
+            <field name="average_weight">25</field>
+            <field name="average_lifespan">14</field>
+        </record>
+
+        <record id="pet_breed_persian" model="pet.breed">
+            <field name="name">Ba Tư (Persian)</field>
+            <field name="pet_type_id" ref="pet_type_cat"/>
+            <field name="average_weight">5</field>
+            <field name="average_lifespan">15</field>
+        </record>
+
+        <!-- Demo Customers -->
+        <record id="partner_customer_1" model="res.partner">
+            <field name="name">Nguyễn Văn A</field>
+            <field name="phone">0901234567</field>
+            <field name="email">nguyenvana@example.com</field>
+            <field name="street">123 Nguyễn Huệ</field>
+            <field name="city">TP. Hồ Chí Minh</field>
+        </record>
+
+        <record id="partner_customer_2" model="res.partner">
+            <field name="name">Trần Thị B</field>
+            <field name="phone">0907654321</field>
+            <field name="email">tranthib@example.com</field>
+            <field name="street">456 Lê Lợi</field>
+            <field name="city">TP. Hồ Chí Minh</field>
+        </record>
+
+        <!-- Demo Pets -->
+        <record id="pet_lucky" model="pet.pet">
+            <field name="name">Lucky</field>
+            <field name="pet_type_id" ref="pet_type_dog"/>
+            <field name="pet_breed_id" ref="pet_breed_golden"/>
+            <field name="owner_id" ref="partner_customer_1"/>
+            <field name="gender">male</field>
+            <field name="dob" eval="(DateTime.now() - timedelta(days=730)).strftime('%Y-%m-%d')"/>
+            <field name="weight">28.5</field>
+            <field name="color">Vàng</field>
+        </record>
+
+        <record id="pet_max" model="pet.pet">
+            <field name="name">Max</field>
+            <field name="pet_type_id" ref="pet_type_dog"/>
+            <field name="pet_breed_id" ref="pet_breed_husky"/>
+            <field name="owner_id" ref="partner_customer_1"/>
+            <field name="gender">male</field>
+            <field name="dob" eval="(DateTime.now() - timedelta(days=365)).strftime('%Y-%m-%d')"/>
+            <field name="weight">24.0</field>
+            <field name="color">Trắng xám</field>
+        </record>
+
+        <record id="pet_mimi" model="pet.pet">
+            <field name="name">Mimi</field>
+            <field name="pet_type_id" ref="pet_type_cat"/>
+            <field name="pet_breed_id" ref="pet_breed_persian"/>
+            <field name="owner_id" ref="partner_customer_2"/>
+            <field name="gender">female</field>
+            <field name="dob" eval="(DateTime.now() - timedelta(days=1095)).strftime('%Y-%m-%d')"/>
+            <field name="weight">4.5</field>
+            <field name="color">Trắng</field>
+        </record>
+
+        <record id="pet_bella" model="pet.pet">
+            <field name="name">Bella</field>
+            <field name="pet_type_id" ref="pet_type_dog"/>
+            <field name="pet_breed_id" ref="pet_breed_golden"/>
+            <field name="owner_id" ref="partner_customer_2"/>
+            <field name="gender">female</field>
+            <field name="dob" eval="(DateTime.now() - timedelta(days=1460)).strftime('%Y-%m-%d')"/>
+            <field name="weight">26.0</field>
+            <field name="color">Vàng nhạt</field>
+        </record>
+
+        <record id="pet_tom" model="pet.pet">
+            <field name="name">Tom</field>
+            <field name="pet_type_id" ref="pet_type_cat"/>
+            <field name="pet_breed_id" ref="pet_breed_persian"/>
+            <field name="owner_id" ref="partner_customer_1"/>
+            <field name="gender">male</field>
+            <field name="dob" eval="(DateTime.now() - timedelta(days=548)).strftime('%Y-%m-%d')"/>
+            <field name="weight">5.2</field>
+            <field name="color">Xám</field>
+        </record>
+
+        <!-- Demo Services (Products) -->
+        <record id="product_spa_basic" model="product.product">
+            <field name="name">Spa cơ bản</field>
+            <field name="type">service</field>
+            <field name="list_price">200000</field>
+            <field name="standard_price">100000</field>
+            <field name="is_pet_service" eval="True"/>
+            <field name="pet_service_type">grooming</field>
+            <field name="duration">2</field>
+            <field name="description_sale">Tắm, sấy, cắt tỉa lông cơ bản</field>
+        </record>
+
+        <record id="product_checkup" model="product.product">
+            <field name="name">Khám tổng quát</field>
+            <field name="type">service</field>
+            <field name="list_price">300000</field>
+            <field name="standard_price">150000</field>
+            <field name="is_pet_service" eval="True"/>
+            <field name="pet_service_type">checkup</field>
+            <field name="duration">1</field>
+            <field name="description_sale">Khám sức khỏe tổng quát</field>
+        </record>
+
+        <record id="product_vaccination" model="product.product">
+            <field name="name">Tiêm phòng dại</field>
+            <field name="type">service</field>
+            <field name="list_price">150000</field>
+            <field name="standard_price">80000</field>
+            <field name="is_pet_service" eval="True"/>
+            <field name="pet_service_type">vaccination</field>
+            <field name="duration">0.5</field>
+            <field name="description_sale">Tiêm phòng bệnh dại cho chó mèo</field>
+        </record>
+    </data>
+</odoo>

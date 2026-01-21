@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Product Template Form View - Thêm checkbox dịch vụ thú cưng -->
+    <record id="view_product_template_form_pet" model="ir.ui.view">
+        <field name="name">product.template.form.pet</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <!-- Thêm checkbox trong group General Information -->
+            <xpath expr="//group[@name='group_general']" position="inside">
+                <field name="is_pet_service"/>
+            </xpath>
+
+            <!-- Thêm thông tin dịch vụ thú cưng -->
+            <xpath expr="//group[@name='group_general']" position="after">
+                <group string="Thông tin dịch vụ thú cưng" invisible="not is_pet_service">
+                    <field name="pet_service_type"/>
+                    <field name="duration"/>
+                </group>
+            </xpath>
+
+            <!-- Ẩn giá vốn với nhân viên, chỉ Manager mới thấy -->
+            <xpath expr="//field[@name='standard_price']" position="attributes">
+                <attribute name="groups">hospital_pet.group_pet_hospital_manager</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Product Template Tree View - Thêm cột dịch vụ thú cưng -->
+    <record id="view_product_template_tree_pet" model="ir.ui.view">
+        <field name="name">product.template.tree.pet</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='list_price']" position="after">
+                <field name="is_pet_service" optional="hide"/>
+                <field name="pet_service_type" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Product Template Search View - Thêm filter dịch vụ thú cưng -->
+    <record id="view_product_template_search_pet" model="ir.ui.view">
+        <field name="name">product.template.search.pet</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='services']" position="after">
+                <separator/>
+                <filter string="Dịch vụ thú cưng" name="pet_services" domain="[('is_pet_service', '=', True)]"/>
+                <filter string="Khám bệnh" name="checkup" domain="[('pet_service_type', '=', 'checkup')]"/>
+                <filter string="Spa/Làm đẹp" name="grooming" domain="[('pet_service_type', '=', 'grooming')]"/>
+            </xpath>
+            <xpath expr="//group" position="inside">
+                <filter string="Loại dịch vụ" name="group_service_type" context="{'group_by': 'pet_service_type'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Action để xem dịch vụ thú cưng -->
+    <record id="action_pet_services" model="ir.actions.act_window">
+        <field name="name">Dịch vụ thú cưng</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('is_pet_service', '=', True)]</field>
+        <field name="context">{'default_is_pet_service': True, 'default_type': 'service'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo dịch vụ thú cưng mới
+            </p>
+            <p>
+                Quản lý các dịch vụ spa, khám bệnh, tiêm phòng cho thú cưng.
+            </p>
+        </field>
+    </record>
+</odoo>
