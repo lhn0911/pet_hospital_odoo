@@ -8,6 +8,7 @@
 
     <menuitem id="menu_pet_hospital_configuration" name="Cấu hình" parent="menu_pet_hospital_root" sequence="90"/>
 
+
     <!-- Operations Submenus -->
     <menuitem id="menu_pet_pet" name="Thú cưng" parent="menu_pet_hospital_operations" action="action_pet_pet" sequence="10"/>
 
@@ -21,4 +22,9 @@
     <menuitem id="menu_pet_type" name="Loại thú cưng" parent="menu_pet_hospital_configuration" action="action_pet_type" sequence="10"/>
 
     <menuitem id="menu_pet_breed" name="Giống thú cưng" parent="menu_pet_hospital_configuration" action="action_pet_breed" sequence="20"/>
+    <menuitem id="menu_pet_booking" name="Phiếu dịch vụ" parent="menu_pet_hospital_operations" action="action_pet_booking" sequence="25"/>
+    <menuitem id="menu_pet_reports" name="Báo cáo" parent="menu_pet_hospital_operations" sequence="80"/>
+    <menuitem id="menu_pet_booking_report" name="Doanh thu" parent="menu_pet_reports" action="action_pet_booking_report" sequence="10"/>
+
+
 </odoo>

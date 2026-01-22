@@ -1,5 +1,5 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_pet_pet_user,pet.pet.user,model_pet_pet,group_pet_hospital_user,1,1,1,0
+access_pet_pet_user,pet.pet.user,model_pet_pet,group_pet_hospital_user,1,0,1,0
 access_pet_pet_manager,pet.pet.manager,model_pet_pet,group_pet_hospital_manager,1,1,1,1
 access_pet_type_user,pet.type.user,model_pet_type,group_pet_hospital_user,1,0,0,0
 access_pet_type_manager,pet.type.manager,model_pet_type,group_pet_hospital_manager,1,1,1,1

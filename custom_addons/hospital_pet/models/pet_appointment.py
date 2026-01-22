@@ -9,8 +9,14 @@ class PetAppointment(models.Model):
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'appointment_date desc, id desc'
 
-    name = fields.Char(string='Mã lịch hẹn', required=True, copy=False, readonly=True,
-                       default=lambda self: 'New', tracking=True)
+    name = fields.Char(
+        string='Mã lịch hẹn',
+        required=True,
+        copy=False,
+        readonly=True,
+        default='New',
+        tracking=True
+    )
 
     # Thông tin cơ bản
     pet_id = fields.Many2one('pet.pet', string='Thú cưng',

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="seq_pet_appointment" model="ir.sequence">
+        <field name="name">Pet Appointment</field>
+        <field name="code">pet.appointment</field>
+        <field name="prefix">MA</field>
+        <field name="padding">2</field>
+        <field name="number_next">1</field>
+    </record>
+</odoo>

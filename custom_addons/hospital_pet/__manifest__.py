@@ -21,6 +21,7 @@
         'security/ir.model.access.csv',
         'data/ir_sequence_data.xml',
         'data/demo_data.xml',
+        'data/sequence.xml',
         'views/pet_type_views.xml',
         'views/pet_views.xml',
         'views/pet_appointment_views.xml',

@@ -262,7 +262,4 @@
             </p>
         </field>
     </record>
-
-    <!-- Menu - Đặt ngay sau action -->
-    <menuitem id="menu_pet_booking_main" name="Phiếu dịch vụ" parent="menu_pet_hospital_operations" action="action_pet_booking" sequence="15"/>
 </odoo>
